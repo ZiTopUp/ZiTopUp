@@ -1,0 +1,88 @@
+# ================================================================
+#  ZiTopup - Promotional Schedules
+#
+#  enabled       : true / false (can be toggled via /atopup promo)
+#  start-time    : ISO-8601 datetime OR cron-style for recurring
+#  end-time      : ISO-8601 datetime OR duration string (e.g. "2h", "1d")
+#  bonus-percent : Extra % added on top of package bonus
+#  recurring     : none | daily | weekly | monthly
+#                  "none" = one-shot event (uses start-time / end-time as epoch ms)
+#                  "daily"   = repeats every day at start-hour/end-hour
+#                  "weekly"  = repeats on start-day-of-week
+#                  "monthly" = repeats on start-day-of-month
+#  start-hour    : HH (24h) — used for recurring promos
+#  end-hour      : HH (24h)
+#  start-minute  : mm
+#  end-minute    : mm
+#  start-day     : day-of-week (MONDAY…SUNDAY) or day-of-month (1-28)
+#  show-bossbar  : whether to display BossBar while active
+#  bossbar-text  : text for BossBar (supports & codes, {bonus}, {name}, {time})
+#
+#  [Config Source Map]
+#  - File được đọc bởi: com.zitopup.managers.PromoManager
+#  - Root path: promos.<promo_id>.*
+#  - Key quản trị runtime:
+#    + enabled, recurring, bonus-percent
+#    + start-epoch, end-epoch (one-shot)
+#    + start-day/start-hour/start-minute, end-hour/end-minute (recurring)
+#    + show-bossbar, bossbar-text
+#  - Điều khiển nhanh qua lệnh admin:
+#    + /atopup promo list
+#    + /atopup promo enable <id>
+#    + /atopup promo disable <id>
+# ================================================================
+
+promos:
+
+  # One-shot weekend event (fill in real epoch ms timestamps)
+  tet_holiday:
+    display-name: "&e⭐ Tết Nguyên Đán"
+    enabled: false
+    recurring: none
+    # Unix epoch milliseconds
+    start-epoch: 1738252800000
+    end-epoch:   1738339200000
+    bonus-percent: 50
+    show-bossbar: true
+    bossbar-text: "&e⭐ KHUYẾN MÃI TẾT: &a+{bonus}% xu! Còn &f{time}&e!"
+
+  # Daily happy hour (every day 20:00 - 22:00)
+  happy_hour:
+    display-name: "&aHappy Hour"
+    enabled: true
+    recurring: daily
+    start-hour: 20
+    start-minute: 0
+    end-hour: 22
+    end-minute: 0
+    bonus-percent: 20
+    show-bossbar: true
+    bossbar-text: "&a✦ Happy Hour ({time} còn lại) &f+{bonus}% xu khi nạp!"
+
+  # Weekly double-up every Saturday
+  saturday_double:
+    display-name: "&6Thứ 7 x2"
+    enabled: true
+    recurring: weekly
+    start-day: SATURDAY
+    start-hour: 0
+    start-minute: 0
+    end-hour: 23
+    end-minute: 59
+    bonus-percent: 100
+    show-bossbar: true
+    bossbar-text: "&6✦ Thứ 7 DOUBLE XU! +{bonus}% – Còn &f{time}&6!"
+
+  # Monthly VIP day (1st of each month, all day)
+  vip_day:
+    display-name: "&dVIP Day"
+    enabled: true
+    recurring: monthly
+    start-day: 1
+    start-hour: 0
+    start-minute: 0
+    end-hour: 23
+    end-minute: 59
+    bonus-percent: 30
+    show-bossbar: true
+    bossbar-text: "&dVIP DAY &f– Ngày 1 hàng tháng +{bonus}% xu! Còn &f{time}&d!"

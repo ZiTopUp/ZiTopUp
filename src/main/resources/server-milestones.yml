@@ -1,0 +1,69 @@
+# ================================================================
+#  ZiTopup - Server Monthly Milestones
+#
+#  Tính tổng toàn bộ số tiền nạp của TẤT CẢ người chơi trong tháng.
+#  Khi chạm mốc → phát thưởng cho toàn bộ player online + hiển thị
+#  title trên màn hình.
+#
+#  [Config Source Map]
+#  - File được đọc bởi: com.zitopup.managers.ServerMilestoneManager
+#  - Root path: settings.*, milestones.<id>.*
+#
+#  Placeholders trong commands:
+#    {online_player}  - tên người chơi online nhận thưởng
+#    {trigger_player} - người chơi đã nạp chạm mốc
+#    {milestone}      - ID mốc
+#    {threshold}      - ngưỡng mốc (VND)
+#
+#  Placeholders trong title/subtitle:
+#    {player} - người chơi đã nạp chạm mốc
+#    {milestone} - tên hiển thị mốc
+#    {threshold} - ngưỡng mốc
+# ================================================================
+
+settings:
+  enabled: true
+  # Reset toàn bộ mốc + tổng mỗi tháng
+  reset-monthly: true
+  # Thời gian hiển thị title (ticks): fadeIn, stay, fadeOut
+  title-fade-in: 10
+  title-stay: 70
+  title-fade-out: 20
+
+milestones:
+
+  server_1m:
+    display-name: "&aMốc Server 1 Triệu"
+    threshold: 1000000
+    title: "&6{player} &eđã chạm mốc &c1 triệu &ecủa server"
+    subtitle: "&aToàn bộ player online được tặng quà"
+    commands:
+      - "give {online_player} diamond 3"
+      - "tellraw {online_player} [\"\",{\"text\":\"[Server] \",\"color\":\"gold\"},{\"text\":\"Mốc 1 triệu đạt! Bạn nhận 3 kim cương.\",\"color\":\"white\"}]"
+
+  server_3m:
+    display-name: "&bMốc Server 3 Triệu"
+    threshold: 3000000
+    title: "&6{player} &eđã chạm mốc &c3 triệu &ecủa server"
+    subtitle: "&aToàn bộ player online được tặng quà"
+    commands:
+      - "give {online_player} diamond 5"
+      - "give {online_player} emerald 3"
+
+  server_5m:
+    display-name: "&6Mốc Server 5 Triệu"
+    threshold: 5000000
+    title: "&6{player} &eđã chạm mốc &c5 triệu &ecủa server"
+    subtitle: "&aToàn bộ player online được tặng quà"
+    commands:
+      - "give {online_player} diamond_block 1"
+      - "give {online_player} netherite_ingot 1"
+
+  server_10m:
+    display-name: "&d&lMốc Server 10 Triệu"
+    threshold: 10000000
+    title: "&6{player} &eđã chạm mốc &c10 triệu &ecủa server"
+    subtitle: "&aToàn bộ player online được tặng quà"
+    commands:
+      - "give {online_player} netherite_block 1"
+      - "lp user {online_player} parent settemp event_vip 7d"

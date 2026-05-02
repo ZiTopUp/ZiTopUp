@@ -1,0 +1,147 @@
+# ================================================================
+#  ZiTopup - Coin Configuration
+#
+#  Nạp coin bằng 2 phương thức:
+#    1. bank  – Chuyển khoản ngân hàng (/ex bank <gói>)
+#    2. card  – Gạch thẻ cào (/ex card <mệnh giá>)
+#
+#  Mỗi gói cấu hình:
+#    display-name   : Tên hiển thị (color code)
+#    price          : Giá bán (VND)
+#    coins          : Số coin nhận được sau khi thanh toán
+#    bonus-percent  : % bonus thêm coin
+#    commands       : Lệnh chạy sau thanh toán ({player}, {coins}, {amount})
+#    fly-minutes    : Thời gian fly được cộng thêm (phút, stack)
+#    icon           : Vật phẩm icon hiển thị trong menu
+#    enabled        : true/false
+#
+#  [Config Source Map]
+#  - File được đọc bởi: com.zitopup.managers.CoinManager
+#  - Root path: bank.packages.<id>.*, card.packages.<id>.*
+# ================================================================
+
+# ================================================================
+#  PHẦN 1: NẠP COIN QUA NGÂN HÀNG (/ex bank <gói>)
+# ================================================================
+bank:
+  packages:
+    bank-10k:
+      display-name: "&a10,000₫ → 1,100 Xu"
+      price: 10000
+      coins: 1100
+      bonus-percent: 0
+      commands: []
+      fly-minutes: 0
+      icon: GOLD_NUGGET
+      enabled: true
+
+    bank-20k:
+      display-name: "&a20,000₫ → 2,200 Xu"
+      price: 20000
+      coins: 2200
+      bonus-percent: 5
+      commands: []
+      fly-minutes: 0
+      icon: GOLD_NUGGET
+      enabled: true
+
+    bank-50k:
+      display-name: "&e50,000₫ → 5,500 Xu"
+      price: 50000
+      coins: 5500
+      bonus-percent: 10
+      commands: []
+      fly-minutes: 30
+      icon: GOLD_INGOT
+      enabled: true
+
+    bank-100k:
+      display-name: "&6100,000₫ → 11,000 Xu"
+      price: 100000
+      coins: 11000
+      bonus-percent: 15
+      commands:
+        - "say {player} đã nạp 100k qua ngân hàng!"
+      fly-minutes: 60
+      icon: GOLD_BLOCK
+      enabled: true
+
+    bank-200k:
+      display-name: "&6200,000₫ → 22,000 Xu"
+      price: 200000
+      coins: 22000
+      bonus-percent: 20
+      commands:
+        - "say {player} đã nạp 200k qua ngân hàng!"
+      fly-minutes: 120
+      icon: DIAMOND
+      enabled: true
+
+# ================================================================
+#  PHẦN 2: NẠP COIN QUA THẺ CÀO (/ex card <mệnh giá>)
+#  Mệnh giá thẻ khả dụng. Người chơi nhập /ex card 50000
+#  rồi điền serial + mã thẻ + chọn loại thẻ.
+# ================================================================
+card:
+  packages:
+    card-10k:
+      display-name: "&aThẻ 10,000₫ → 1,000 Xu"
+      price: 10000
+      coins: 1000
+      bonus-percent: 0
+      commands: []
+      fly-minutes: 0
+      icon: PAPER
+      enabled: true
+
+    card-20k:
+      display-name: "&aThẻ 20,000₫ → 2,000 Xu"
+      price: 20000
+      coins: 2000
+      bonus-percent: 0
+      commands: []
+      fly-minutes: 0
+      icon: PAPER
+      enabled: true
+
+    card-50k:
+      display-name: "&eThẻ 50,000₫ → 5,000 Xu"
+      price: 50000
+      coins: 5000
+      bonus-percent: 5
+      commands: []
+      fly-minutes: 0
+      icon: MAP
+      enabled: true
+
+    card-100k:
+      display-name: "&6Thẻ 100,000₫ → 10,000 Xu"
+      price: 100000
+      coins: 10000
+      bonus-percent: 10
+      commands: []
+      fly-minutes: 30
+      icon: FILLED_MAP
+      enabled: true
+
+    card-200k:
+      display-name: "&6Thẻ 200,000₫ → 20,000 Xu"
+      price: 200000
+      coins: 20000
+      bonus-percent: 15
+      commands:
+        - "say {player} đã nạp thẻ 200k!"
+      fly-minutes: 60
+      icon: FILLED_MAP
+      enabled: true
+
+    card-500k:
+      display-name: "&cThẻ 500,000₫ → 50,000 Xu"
+      price: 500000
+      coins: 50000
+      bonus-percent: 20
+      commands:
+        - "say {player} đã nạp thẻ 500k!"
+      fly-minutes: 120
+      icon: EMERALD
+      enabled: true

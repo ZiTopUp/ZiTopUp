@@ -1,0 +1,61 @@
+# ================================================================
+# ZiTopup plugin descriptor (Bukkit/Paper)
+#
+# File này không phải runtime config cho gameplay.
+# Server dùng file này để:
+# - nhận diện plugin
+# - nạp main class
+# - đăng ký command + permission
+#
+# Runtime config gameplay nằm ở:
+# - config.yml
+# - shop/bank.yml
+# - shop/packages.yml
+# - shop/fly_sell.yml
+# - shop/coin.yml
+# - promos.yml
+# - milestones.yml
+# - messages.yml
+# ================================================================
+
+name: ZiTopup
+version: '${project.version}'
+main: com.zitopup.ZiTopup
+api-version: '1.21'
+description: Advanced top-up / recharge system with Discord, QR maps, milestones and promotions
+authors: [ZiTopUp]
+website: https://github.com/ZiTopUp/ZiTopUp
+
+load: POSTWORLD
+
+softdepend:
+  - Vault
+  - PlayerPoints
+  - CoinsEngine
+  - ExcellentEconomy
+  - PlaceholderAPI
+  - LuckPerms
+
+commands:
+  ex:
+    description: Main ZiTopup command
+    usage: '/ex [rank|fly|bank|card|lichsu|mocnap|top|menu|help]'
+    permission: zitopup.use
+  aex:
+    description: Admin top-up management commands
+    usage: /aex <subcommand>
+    permission: zitopup.admin
+
+permissions:
+  zitopup.use:
+    description: Allows player to use /topup commands
+    default: true
+  zitopup.admin:
+    description: Allows access to all /atopup admin commands
+    default: op
+  zitopup.notify:
+    description: Receive in-game topup notifications (broadcast)
+    default: op
+  zitopup.bypass:
+    description: Bypass package permission requirements
+    default: op

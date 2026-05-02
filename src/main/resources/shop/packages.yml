@@ -1,0 +1,159 @@
+# ================================================================
+#  ZiTopup - Rank Packages (shop/packages.yml)
+#
+#  Mỗi gói định nghĩa một rank được cấp khi người chơi thanh toán.
+#  Rank được cấp thông qua LuckPerms Track (cấu hình track trong config.yml).
+#  Hết hạn: plugin tự demote xuống rank thấp hơn trong track.
+#  KHÔNG cấp tiền Vault/PlayerPoints/CoinsEngine tại đây.
+#  Coin packages xem shop/coin.yml, fly packages xem shop/fly_sell.yml.
+#
+#  [Config Source Map]
+#  - File được đọc bởi:
+#    + com.zitopup.managers.PackageManager (shop/packages.yml)
+#    + com.zitopup.managers.ShopManager    (shop/packages.yml)
+#  - Root path: packages.<id>.*
+#  - Keys:
+#    + display-name    : tên hiển thị (hỗ trợ màu &)
+#    + bank-price      : giá VND khi thanh toán qua ngân hàng
+#    + coin-price      : giá xu in-game (hệ thống xu cấu hình ở config.yml shop.coin-system)
+#                        giá trị 0 = không thể mua bằng xu
+#    + rank-name       : tên group LuckPerms được cấp (phải tồn tại trong track)
+#    + rank-duration   : thời hạn rank tính bằng ngày (0 = vĩnh viễn)
+#    + renewable       : true (mặc định) = có hạn dùng, cho phép gia hạn
+#                        false = không gắn hạn, không cho mua lại khi đang có rank này
+#    + fly-minutes      : phút fly tặng kèm khi mua mới (0 = không tặng)
+#    + commands        : danh sách lệnh console chạy sau khi mua thành công
+#                        Placeholder: {player}, {uuid}, {package}, {rank}, {days}
+#    + icon            : Material name cho GUI (mặc định PAPER)
+#    + permission      : quyền cần có để xem gói này (để trống = không yêu cầu)
+#    + enabled         : bật/tắt gói
+#
+#  Renewal keys (gia hạn rank khi sắp hết):
+#    + renewal-bank-price  : giá VND gia hạn (0 = dùng bank-price)
+#    + renewal-coin-price  : giá xu gia hạn (0 = dùng coin-price)
+#    + renewal-duration    : thời hạn gia hạn (ngày, 0 = dùng rank-duration)
+#    + renewal-fly-minutes : phút fly tặng kèm khi gia hạn (0 = không tặng)
+#
+#  - Được sử dụng trong lệnh:
+#    + /ex info, /ex buy
+#    + /topup info, /topup buy
+# ================================================================
+
+packages:
+
+  knight:
+    display-name: "&aKnight"
+    bank-price: 50000
+    coin-price: 500
+    rank-name: "knight"
+    rank-duration: 30
+    renewable: true   # true = có hạn dùng & cho gia hạn | false = vĩnh viễn, không mua lại được
+    fly-minutes: 30
+    # Renewal (gia hạn) — giá rẻ hơn mua mới
+    renewal-bank-price: 30000
+    renewal-coin-price: 300
+    renewal-duration: 30
+    renewal-fly-minutes: 30
+    commands:
+      - "broadcast &e{player} &avừa mua rank &aKnight&a!"
+    icon: EMERALD
+    permission: ""
+    enabled: true
+    note:
+      - "Quyền lợi: /fly 30 phút mỗi ngày"
+      - "Tag chat riêng: [Knight]"
+      - "Tham gia sự kiện Knight Club"
+
+  lord:
+    display-name: "&bLord"
+    bank-price: 100000
+    coin-price: 1000
+    rank-name: "lord"
+    rank-duration: 30
+    renewable: true
+    fly-minutes: 30
+    renewal-bank-price: 60000
+    renewal-coin-price: 600
+    renewal-duration: 30
+    renewal-fly-minutes: 45
+    commands:
+      - "broadcast &e{player} &avừa mua rank &bLord&a!"
+    icon: DIAMOND
+    permission: ""
+    enabled: true
+    note:
+      - "Quyền lợi: /fly 45 phút mỗi ngày"
+      - "Tag chat riêng: [Lord]"
+      - "Tăng 5% bonus khi nạp xu"
+
+  paladin:
+    display-name: "&6&lPaladin"
+    bank-price: 200000
+    coin-price: 2000
+    rank-name: "paladin"
+    rank-duration: 30
+    renewable: true
+    fly-minutes: 60
+    renewal-bank-price: 120000
+    renewal-coin-price: 1200
+    renewal-duration: 30
+    renewal-fly-minutes: 60
+    commands:
+      - "broadcast &e{player} &avừa mua rank &6Paladin&a! Hãy chúc mừng!"
+      - "give {player} diamond 5"
+    icon: NETHER_STAR
+    permission: ""
+    enabled: true
+    note:
+      - "Quyền lợi: /fly 60 phút mỗi ngày"
+      - "Tag chat riêng: [Paladin]"
+      - "Tăng 10% bonus khi nạp xu"
+      - "Nhận 5 viên kim cương khi mua"
+
+  duke:
+    display-name: "&6&lDuke"
+    bank-price: 200000
+    coin-price: 2000
+    rank-name: "duke"
+    rank-duration: 30
+    renewable: true   # true = có hạn dùng & cho gia hạn | false = vĩnh viễn, không mua lại được
+    fly-minutes: 30
+    renewal-bank-price: 120000
+    renewal-coin-price: 1200
+    renewal-duration: 30
+    renewal-fly-minutes: 30
+    commands:
+      - "broadcast &e{player} &avừa mua rank &6Duke&a! Hãy chúc mừng!"
+      - "give {player} diamond 5"
+    icon: NETHER_STAR
+    permission: ""
+    enabled: true
+    note:
+      - "Quyền lợi: /fly 30 phút mỗi ngày"
+      - "Tag chat riêng: [Duke]"
+      - "Tăng 10% bonus khi nạp xu"
+      - "Nhận 5 viên kim cương khi mua"
+
+  king:
+    display-name: "&d&lKing"
+    bank-price: 500000
+    coin-price: 5000
+    rank-name: "king"
+    rank-duration: 30
+    renewable: true   # true = có hạn dùng & cho gia hạn | false = vĩnh viễn, không mua lại được
+    fly-minutes: 30
+    renewal-bank-price: 300000
+    renewal-coin-price: 3000
+    renewal-duration: 30
+    renewal-fly-minutes: 90
+    commands:
+      - "broadcast &d{player} &bvừa mua rank &dKing&b! Xin chúc mừng!"
+      - "give {player} netherite_ingot 1"
+    icon: BEACON
+    permission: ""
+    enabled: true
+    note:
+      - "Quyền lợi: /fly 90 phút mỗi ngày"
+      - "Tag chat riêng: [King]"
+      - "Tăng 15% bonus khi nạp xu"
+      - "Nhận 1 netherite ingot khi mua"

@@ -1,0 +1,83 @@
+# ================================================================
+#  ZiTopup - Fly Shop Config (New Schema)
+#
+#  [Mục tiêu]
+#  - Cấu hình gói bán thời gian bay (fly time) theo schema đơn giản.
+#  - Mỗi gói gồm: tên, giá bank, giá coin, lệnh chạy sau khi thanh toán,
+#    thời gian hiệu lực, icon, quyền yêu cầu, trạng thái kích hoạt.
+#
+#  [Config Source Map]
+#  - File được đọc bởi: com.zitopup.managers.ShopManager
+#  - Root path gói: packages.<id>.*
+#  - Cấu hình chung: settings.stack-on-repurchase
+#
+#  [Lưu ý]
+#  - duration tính theo phút.
+#  - bank-price dùng khi thanh toán qua ngân hàng/chuyển khoản.
+#  - coin-price dùng khi thanh toán bằng coin in-game.
+#  - commands chạy sau khi thanh toán thành công.
+#  - permission để trống "" nếu không yêu cầu quyền.
+#  - enabled=false sẽ ẩn và không cho mua gói.
+# ================================================================
+
+settings:
+  # Khi người chơi đã có fly time và mua thêm:
+  # true  = cộng dồn thời gian mới vào thời gian còn lại
+  # false = ghi đè bằng thời gian của gói vừa mua
+  stack-on-repurchase: true
+
+packages:
+
+  fly-30:
+    # Tên hiển thị
+    display-name: "&a30 Phút Bay"
+
+    # Giá thanh toán
+    bank-price: 10000
+    coin-price: 100
+
+    # Thời gian hiệu lực (phút)
+    duration: 30
+
+    # Lệnh chạy sau khi thanh toán thành công
+    # Placeholder gợi ý: {player}, {uuid}, {package}, {minutes}
+    commands: []
+
+    # Icon hiển thị trong GUI
+    icon: FEATHER
+
+    # Quyền yêu cầu để thấy/mua gói (để trống nếu không cần)
+    permission: ""
+
+    # Bật / tắt gói
+    enabled: true
+
+  fly-60:
+    display-name: "&b1 Giờ Bay"
+    bank-price: 20000
+    coin-price: 200
+    duration: 60
+    commands: []
+    icon: FEATHER
+    permission: ""
+    enabled: true
+
+  fly-240:
+    display-name: "&64 Giờ Bay"
+    bank-price: 70000
+    coin-price: 650
+    duration: 240
+    commands: []
+    icon: FEATHER
+    permission: ""
+    enabled: true
+
+  fly-1440:
+    display-name: "&d1 Ngày Bay"
+    bank-price: 250000
+    coin-price: 2200
+    duration: 1440
+    commands: []
+    icon: FEATHER
+    permission: ""
+    enabled: true

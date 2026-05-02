@@ -1,0 +1,83 @@
+# ================================================================
+#  ZiTopup - Bank Payment Configuration
+#
+#  Cấu hình chi tiết cho thanh toán ngân hàng (Sepay, Casso)
+#
+#  [Config Source Map]
+#  - File này được đọc bằng: plugin.getBankConfig()
+#  - Class chính:
+#    + com.zitopup.managers.BankPaymentManager
+#    + com.zitopup.commands.TopupCommand
+#    + com.zitopup.api.WebhookHandler
+#  - Root path bắt buộc: bank-payment.*
+#  - Các key thường dùng:
+#    + bank-payment.provider
+#    + bank-payment.content-prefix, content-suffix-min, content-suffix-max
+#    + bank-payment.bank-name, bank-id, account-number, account-name
+#    + bank-payment.sepay.*
+#    + bank-payment.casso.*
+#    + bank-payment.vietqr.api.*
+#    + bank-payment.give-qr-map
+#    + bank-payment.accept-underpaid, amount-tolerance
+#    + bank-payment.pending-timeout-minutes
+#    + bank-payment.callbacks.sepay-path, casso-path
+# ================================================================
+
+bank-payment:
+  enabled: true
+  # sepay | casso | auto
+  provider: "sepay"
+  
+  # Prefix + suffix cho nội dung chuyển khoản (payment note)
+  # VD: "DH12345678" (prefix=DH, transaction ID=12345678, suffix=ngẫu nhiên)
+  content-prefix: "DH"
+  content-suffix-min: 4
+  content-suffix-max: 8
+
+  # Thông tin tài khoản ngân hàng
+  bank-name: "MBBank"
+  bank-id: "MB"
+  account-number: "0123456789"
+  account-name: "ZI TOPUP"
+
+  # Sepay configuration
+  sepay:
+    # API token từ Sepay dashboard
+    api-token: "Nhap token Sepay cua ban vao day"
+    auth-header: "Authorization"
+
+  # Casso configuration
+  casso:
+    # API key từ Casso dashboard
+    api-key: "Nhap API key Casso cua ban vao day"
+    signature-header: "secure-token"
+
+  # VietQR generate API configuration
+  vietqr:
+    api:
+      url: "https://api.vietqr.io/v2/generate"
+      # Header token nếu API yêu cầu, ví dụ: Authorization: Bearer xxx
+      x-client-id: ""
+      x-api-key: ""
+      # MB Bank : 970422
+      acqId: "970422"
+      format: "text"
+      template: "compact2"
+      connect-timeout-ms: 5000
+      read-timeout-ms: 10000
+
+  # Có tạo map QR code cho player không
+  give-qr-map: true
+
+  # Thanh toán không đủ tiền được chấp nhận không
+  accept-underpaid: false
+  amount-tolerance: 1000
+
+  # Hết bao lâu (phút) thì hết hạn yêu cầu thanh toán (0 = không hết hạn)
+  pending-timeout-minutes: 15
+
+  # Callback endpoints từ ngân hàng
+  callbacks:
+    sepay-path: "/topup/callback/sepay"
+    casso-path: "/topup/callback/casso"
+

@@ -1,0 +1,25 @@
+# Build output
+target/
+build/
+out/
+build-output.txt
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Local
+*.local

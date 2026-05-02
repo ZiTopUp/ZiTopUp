@@ -1,0 +1,113 @@
+# ================================================================
+#  ZiTopup - Milestone Rewards
+#
+#  type      : weekly | monthly | alltime
+#  threshold : cumulative topup amount (VND) to unlock
+#  repeatable: false = claim once only  |  true = resets with period
+#  commands  : console commands on unlock
+#              Placeholders: {player} {uuid} {milestone} {threshold}
+#
+#  [Config Source Map]
+#  - File được đọc bởi: com.zitopup.managers.RewardManager
+#  - Root path: milestones.<milestone_id>.*
+#  - Key bắt buộc/quan trọng:
+#    + display-name
+#    + type (weekly|monthly|alltime)
+#    + threshold
+#    + repeatable
+#    + commands[]
+#  - Được hiển thị/kiểm tra trong:
+#    + /ex mocnap, /topup milestone
+#    + khi xử lý giao dịch thành công (TopupManager)
+# ================================================================
+
+milestones:
+
+  # ---- Weekly milestones ----
+  weekly_100k:
+    display-name: "&aNạp 100k / Tuần"
+    type: weekly
+    threshold: 100000
+    repeatable: true
+    note:
+      - "Nhận 2 kim cương mỗi tuần khi đạt mốc."
+      - "Thông báo riêng khi nhận."
+    commands:
+      - "give {player} diamond 2"
+      - "tellraw {player} [\"\",{\"text\":\"[Tuần] \",\"color\":\"green\"},{\"text\":\"Bạn đã đạt mốc 100k tuần này! Nhận 2 kim cương.\",\"color\":\"white\"}]"
+
+  weekly_300k:
+    display-name: "&bNạp 300k / Tuần"
+    type: weekly
+    threshold: 300000
+    repeatable: true
+    note:
+      - "Nhận 5 kim cương và 3 emerald mỗi tuần khi đạt mốc."
+    commands:
+      - "give {player} diamond 5"
+      - "give {player} emerald 3"
+
+  weekly_500k:
+    display-name: "&6Nạp 500k / Tuần"
+    type: weekly
+    threshold: 500000
+    repeatable: true
+    commands:
+      - "lp user {player} parent settemp vip_weekly 7d"
+      - "give {player} netherite_ingot 1"
+
+  # ---- Monthly milestones ----
+  monthly_500k:
+    display-name: "&aNạp 500k / Tháng"
+    type: monthly
+    threshold: 500000
+    repeatable: true
+    commands:
+      - "give {player} diamond_block 1"
+
+  monthly_2m:
+    display-name: "&6Nạp 2 triệu / Tháng"
+    type: monthly
+    threshold: 2000000
+    repeatable: true
+    commands:
+      - "lp user {player} parent settemp premium_monthly 30d"
+      - "give {player} netherite_ingot 5"
+
+  monthly_5m:
+    display-name: "&d&lNạp 5 triệu / Tháng"
+    type: monthly
+    threshold: 5000000
+    repeatable: true
+    commands:
+      - "lp user {player} parent vip permanent"
+      - "give {player} netherite_block 1"
+      - "broadcast &d{player} &bvừa đạt mốc nạp 5 triệu trong tháng!"
+
+  # ---- All-time milestones ----
+  alltime_1m:
+    display-name: "&aTổng nạp 1 triệu"
+    type: alltime
+    threshold: 1000000
+    repeatable: false
+    commands:
+      - "give {player} diamond_block 2"
+
+  alltime_10m:
+    display-name: "&6Tổng nạp 10 triệu"
+    type: alltime
+    threshold: 10000000
+    repeatable: false
+    commands:
+      - "lp user {player} parent add legend"
+      - "give {player} netherite_block 5"
+      - "broadcast &6✦ &e{player} &6đã đạt danh hiệu &cLEGEND &6với tổng nạp 10 triệu!"
+
+  alltime_50m:
+    display-name: "&c&lTổng nạp 50 triệu"
+    type: alltime
+    threshold: 50000000
+    repeatable: false
+    commands:
+      - "lp user {player} parent add godlike"
+      - "broadcast &c⚡ {player} đã gia nhập hàng ngũ GODLIKE! Tổng nạp 50 triệu!"

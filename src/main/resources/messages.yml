@@ -1,0 +1,156 @@
+# ================================================================
+#  ZiTopup - Messages
+#  Color codes: & followed by standard Minecraft color codes
+#  Placeholders: {player}, {package}, {amount}, {coins}, etc.
+#
+#  [Config Source Map]
+#  - File được đọc bởi: com.zitopup.utils.MessageUtil
+#  - Truy cập message trong code qua:
+#    + plugin.getMessageUtil().msg("<key>")
+#    + helper msg("<key>") trong command/manager
+#  - Ví dụ key path:
+#    + buy-request-created
+#    + topup-success
+#    + milestone-claimed
+#    + admin-promo-enabled
+#  - Prefix chat lấy từ config.yml key: prefix
+# ================================================================
+
+# ---- General ----
+no-permission: "&cBạn không có quyền thực hiện lệnh này."
+player-only: "&cLệnh này chỉ dành cho người chơi."
+reload-success: "&aPlugin đã được tải lại thành công!"
+invalid-usage: "&cCách dùng sai. Gõ &e/ex help &cđể xem hướng dẫn."
+player-not-found: "&cKhông tìm thấy người chơi &e{player}&c."
+buy-request-created: "&aĐã tạo yêu cầu nạp thành công."
+buy-request-line-1: "&7EX nap: &f/ex nap <gia-tri|ten-goi>"
+buy-request-line-2: "&7Gói: &e{package} &7| Giá: &e{price}₫"
+buy-request-line-3: "&7Mã GD: &b{transaction}"
+buy-request-line-4: "&7Ngân hàng: &f{bank}"
+buy-request-line-5: "&7Số TK: &f{account} &7| Chủ TK: &f{name}"
+buy-request-line-6: "&7Nội dung CK: &a{note}"
+buy-request-line-7: "&7Sau khi bot/web xác nhận tiền vào, phần thưởng sẽ tự cộng."
+buy-request-qr: "&aĐã tạo map QR cho giao dịch &e{transaction}&a (Map ID: &e{mapid}&a)."
+buy-request-qr-failed: "&cKhông tạo được map QR: &e{error}"
+buy-request-expired: "&cGiao dịch &e{transaction}&c đã hết thời gian chờ. Vui lòng tạo yêu cầu mới."
+buy-has-pending: "&cBạn đang có giao dịch chưa thanh toán: &e{transaction}&c ({package}). Hãy hoàn tất hoặc hủy bằng &e/ex huy&c."
+cancel-success: "&aĐã hủy giao dịch &e{transaction}&a. QR map đã thu hồi."
+cancel-not-found: "&cKhông tìm thấy giao dịch chưa thanh toán."
+reload-failed: "&cReload thất bại! Kiểm tra console để biết lỗi."
+
+# ---- Topup success / fail ----
+topup-success: |
+  &8&m-------------------------------------
+  &a&l✔ Nạp Thành Công!
+  &7Người chơi: &e{player}
+  &7Gói: &b{package}
+  &7Số tiền: &e{amount}₫
+  &7Xu nhận: &a+{coins} &7(khuyến mãi: &6+{bonus}&7)
+  &7Mã GD: &f{transaction_id}
+  &8&m-------------------------------------
+
+topup-success-short: "&a✔ &f{player} &avừa nạp gói &e{package} &a[+{coins} xu]"
+topup-failed: "&c✘ Xử lý nạp tiền thất bại cho &e{player}&c. Liên hệ admin!"
+topup-already-processed: "&cGiao dịch &e{transaction_id} &cđã được xử lý trước đó."
+
+# ---- Packages ----
+package-header: "&8&m=====&r &6&lCác Gói Nạp &8&m====="
+package-entry: " &e► &b{id} &8- &f{name} &7| &e{price}₫ &7→ &a{coins} xu &7(+{bonus}%)"
+package-footer: "&8&m================================"
+package-not-found: "&cKhông tìm thấy gói nạp &e{id}&c."
+package-disabled: "&cGói nạp &e{id} &chiện đang bị vô hiệu hoá."
+package-info:
+  header: "&8&m---&r &6Thông tin gói: &e{name} &8&m---"
+  price: "  &7Giá tiền: &e{price}₫"
+  bonus: "  &7Bonus: &6+{bonus}%"
+  vault: "  &7Vault: &b+{vault}"
+  playerpoints: "  &7PlayerPoints: &b+{pp}"
+  coinsengine: "  &7CoinsEngine ({currency}): &b+{ce}"
+  commands: "  &7Lệnh kèm theo: &f{count} lệnh"
+  group: "  &7Nhóm LP: &d{group} &7({days} ngày)"
+  status: "  &7Trạng thái: {status}"
+
+# ---- History ----
+history-header: "&8&m---&r &6Lịch sử nạp: &e{player} &8&m---"
+history-columns: " &7Ngày &8| &7Người chơi &8| &7Loại &8| &7Giá &8| &7PT &8| &7Trạng thái"
+history-entry: " &7{date} &8| &f{player} &8| &b{type} &8| &e{price}₫ &8| &d{method} &8| &f{status}"
+history-empty: "&7Chưa có giao dịch nào với bộ lọc hiện tại."
+history-footer: "&8&m============================="
+
+# ---- Top leaderboard ----
+top-header: "&8&m===&r &6&lBXH Nạp {period} &8&m==="
+top-entry: " &e#{rank} &f{player} &7- &a{amount}"
+top-period-daily: "Hôm Nay"
+top-period-weekly: "Tuần Này"
+top-period-monthly: "Tháng Này"
+top-period-alltime: "Tổng Cộng"
+top-empty: "&7Chưa có dữ liệu."
+top-footer: "&8&m========================"
+
+# ---- Milestones ----
+milestone-header: "&8&m---&r &6Mốc Thưởng: &e{player} &8&m---"
+milestone-section: "&6&l⟫ &eMốc {section} &7(đã nạp: &a{current}₫&7)"
+milestone-separator: "&8&m-----------------------------"
+milestone-entry-done: " &a✔ &f{name} &7(&a{progress}&7/&a{threshold}₫&7)"
+milestone-entry-progress: " &e○ &f{name} &7(&e{progress}&7/&e{threshold}₫&7)"
+milestone-claimed: "&a✔ Xin chúc mừng! Bạn đã đạt mốc &e{name} &avà nhận được phần thưởng!"
+milestone-footer: "&8&m=============================="
+
+# ---- Promotions / BossBar ----
+promo-started-broadcast: "&6[PROMO] &eKhuyến mãi &f{name} &evừa bắt đầu! +{bonus}% xu khi nạp!"
+promo-ended-broadcast: "&7[PROMO] &fKhuyến mãi &7{name} &fđã kết thúc."
+# ---- LuckPerms rank notify ----
+# {group}    = group name
+# {duration} = "X ngày" or the permanent label below
+# {days}     = number of days added (for rank-stacked)
+# {total_days} = total days remaining after stacking
+rank-permanent-label: "vĩnh viễn"
+rank-days-unit: "ngày"
+rank-granted: "&a★ Đã cấp rank &d{group}&a ({duration})."
+rank-already-passed: "&cBạn đã vượt qua rank &e{rank}&c. Không cần mua lại!"
+rank-must-buy-previous: "&cBạn cần mua rank &e{required} &ctrước khi mua &e{target}&c."
+
+# ---- Rank renewal ----
+# {package}  = display name of the package
+# {group}    = rank name
+# {duration} = "X ngày" or permanent label
+# {coins}    = coin cost
+# {rank}     = rank name
+# {days}     = days remaining
+renewal-success: "&a★ Gia hạn rank &d{group}&a thành công! (+{duration})"
+renewal-coin-success: "&aĐã gia hạn gói &e{package} &abằng coin! Trừ &e{coins} &acoin."
+rank-coin-purchase-success: "&aMua gói rank &e{package} &athành công! Trừ &e{coins} &acoin."
+renewal-auto-success: "&a★ Rank &d{rank}&a đã được tự động gia hạn bằng coin!"
+renewal-auto-failed: "&c⚠ Không thể tự gia hạn rank &e{rank}&c (không đủ coin). Rank sẽ bị hạ."
+auto-renew-enabled: "&a✓ Đã bật tự động gia hạn. Rank sẽ tự động gia hạn bằng coin khi hết hạn."
+auto-renew-disabled: "&c✗ Đã tắt tự động gia hạn."
+rank-expiry-warning: "&e⚠ Rank &d{rank} &ecủa bạn sẽ hết hạn sau &c{days} ngày&e! Dùng &f/ex menu &eđể gia hạn."
+rank-demoted: "&c⚠ Rank &e{old_rank} &ccủa bạn đã hết hạn. Bạn đã bị hạ xuống &e{new_rank}&c."
+
+# ---- Fly time ----
+# {minutes}   = minutes just granted
+# {remaining} = formatted remaining time (e.g. 2h30m)
+fly-granted: "&a✈ Nhận được &e{minutes} phút &aby! Thời gian còn lại: &e{remaining}."
+fly-gift-received: "&a✈ &e{player} &ađã tặng bạn gói fly &e{package} &a(&e{minutes} phút&a)!"
+fly-expired: "&c✈ Thời gian fly của bạn đã hết!"
+fly-remaining: "&7✈ Fly còn lại: &e{remaining}."
+fly-time-warning: "&e✈ Chỉ còn &f{remaining} &efly time!"
+# ---- QR Map ----
+qr-created: "&aĐã tạo bản đồ QR code &e{url}&a. Mã bản đồ: &e#{mapid}"
+qr-error: "&cKhông thể tạo QR code: &e{error}"
+qr-given: "&aĐã trao bản đồ QR cho &e{player}&a."
+
+# ---- Admin commands ----
+admin-give-success: "&aĐã xử lý gói &e{package} &acho &e{player}&a thành công."
+admin-addcoins-success: "&aĐã thêm &e{coins} &axu cho &e{player}&a."
+admin-reset-daily: "&aĐã reset dữ liệu nạp hàng ngày."
+admin-reset-weekly: "&aĐã reset dữ liệu nạp hàng tuần."
+admin-reset-monthly: "&aĐã reset dữ liệu nạp hàng tháng."
+admin-promo-enabled: "&aKhuyến mãi &e{id} &ađã được &2bật&a."
+admin-promo-disabled: "&aKhuyến mãi &e{id} &ađã được &ctắt&a."
+admin-pending-header: "&8&m---&r &6Giao dịch chờ xử lý &8&m---"
+admin-pending-entry: " &e{id} &8| &f{player} &8| &7{date}"
+admin-pending-empty: "&7Không có giao dịch nào đang chờ."
+admin-process-success: "&aGiao dịch &e{id} &ađã được xử lý thành công."
+admin-manual-success: "&aĐã xử lý thủ công gói &e{package} &a({type}) cho &e{player}&a."
+admin-manual-invalid-type: "&cLoại không hợp lệ. Dùng: &erank&c, &ecoin&c, hoặc &efly&c."

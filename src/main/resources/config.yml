@@ -1,0 +1,282 @@
+# Hiển thị bossbar phần trăm tiến độ mốc nạp toàn server
+# ================================================================================
+#  ███████╗██╗    ██████╗  █████╗ ██╗   ██╗███╗   ███╗███████╗███╗   ██╗████████╗
+#  ╚══███╔╝██║    ██╔══██╗██╔══██╗╚██╗ ██╔╝████╗ ████║██╔════╝████╗  ██║╚══██╔══╝
+#    ███╔╝ ██║    ██████╔╝███████║ ╚████╔╝ ██╔████╔██║█████╗  ██╔██╗ ██║   ██║   
+#   ███╔╝  ██║    ██╔═══╝ ██╔══██║  ╚██╔╝  ██║╚██╔╝██║██╔══╝  ██║╚██╗██║   ██║   
+#  ███████╗██║    ██║     ██║  ██║   ██║   ██║ ╚═╝ ██║███████╗██║ ╚████║   ██║   
+#  ╚══════╝╚═╝    ╚═╝     ╚═╝  ╚═╝   ╚═╝   ╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝   
+# ================================================================================
+#  ZiTopup - Main Configuration
+#  Plugin for Paper 1.21.1
+#
+#  [Config Source Map]
+#  - File này được đọc bằng: plugin.getConfig()
+#  - Class chính:
+#    + com.zitopup.ZiTopup
+#    + com.zitopup.commands.TopupCommand
+#    + com.zitopup.commands.AdminTopupCommand
+#    + com.zitopup.managers.TopupManager
+#    + com.zitopup.managers.BossBarManager
+#    + com.zitopup.managers.PromoManager
+#    + com.zitopup.managers.DatabaseManager
+#    + com.zitopup.managers.DiscordWebhookManager
+#    + com.zitopup.api.WebhookHandler
+#    + com.zitopup.hooks.*
+#  - Các key quan trọng:
+#    + prefix
+#    + database.*
+#    + webhook.*
+#    + discord.*
+#    + hooks.*
+#    + luckperms.*
+#    + bossbar.*
+#    + reset.*
+#    + format.*
+#    + process-on-login, history-limit, top-limit
+#  - Bank payment đã tách riêng sang: shop/bank.yml
+# ================================================================================
+
+# Message prefix shown before all plugin messages
+prefix: "&8[&6ZiTopup&8] &r"
+
+# Debug mode: prints detailed step-by-step logs for coin operations.
+# Useful for diagnosing add/deduct failures. Disable in production.
+debug: true
+
+# ----------------------------------------------------------------
+# DATABASE
+# Available types: h2 | mysql | mongodb
+# ----------------------------------------------------------------
+database:
+  type: h2
+
+  h2:
+    # File path relative to plugin data folder
+    file: data/zitopup
+
+  mysql:
+    host: localhost
+    port: 3306
+    database: zitopup
+    username: root
+    password: ""
+    ssl: false
+    max-pool-size: 10
+    connection-timeout: 30000
+    # Set to true for MariaDB; uses same connector
+    mariadb: false
+
+  mongodb:
+    uri: "mongodb://localhost:27017"
+    database: zitopup
+
+# ----------------------------------------------------------------
+# WEBHOOK SERVER
+# The plugin runs its own HTTP server to receive payment events
+# from your web dashboard or external payment gateways.
+#
+# POST  http://<server-ip>:<port>/topup/webhook
+# Auth: provider-specific headers (Sepay Authorization / Casso secure-token)
+# Body:   see TICKET_INTEGRATION_GUIDE.md
+# ----------------------------------------------------------------
+webhook:
+  enabled: true
+  port: 8082
+  # Bind to a specific IP. Default 127.0.0.1 = chỉ nhận request từ localhost
+  # (KHUYẾN CÁO: dùng reverse proxy bên ngoài). Để "" để nghe trên mọi interface.
+  bind: "127.0.0.1"
+  # Generic endpoint for existing integrations
+  # auth-header / api-key dùng chung cho generic + discord + catalog + admin endpoints.
+  # api-key trống → mọi endpoint từ chối toàn bộ request với 503 (fail-closed).
+  path: "/topup/webhook"
+  auth-header: "X-Api-Key"
+  api-key: ""
+  # Endpoint for Discord bot webhook (kế thừa auth-header / api-key cấp trên)
+  discord:
+    path: "/topup/webhook/discord"
+    auth-header: "X-Api-Key"
+    api-key: ""
+  # Bot package catalog endpoint (GET)
+  catalog:
+    path: "/topup/catalog"
+  # Process a webhook even when player is offline
+  # Rewards will be queued and given on next login
+  allow-offline: true
+
+# ----------------------------------------------------------------
+# DISCORD WEBHOOK
+# Sends an embed to a Discord channel on every successful topup.
+# ----------------------------------------------------------------
+discord:
+  enabled: false
+  webhook-url: "https://discord.com/api/webhooks/YOUR_ID/YOUR_TOKEN"
+  # Optional: role ID to mention (leave empty to disable)
+  mention-role: ""
+  # Embed color (decimal)  5763719 = green, 16776960 = yellow
+  embed-color: 5763719
+
+# ----------------------------------------------------------------
+# BANK PAYMENT FLOW (REAL MONEY)
+# Config moved to shop/bank.yml.
+# ----------------------------------------------------------------
+
+# ----------------------------------------------------------------
+# SHOP SETTINGS
+# Global settings for in-game shop and rank purchases.
+# ----------------------------------------------------------------
+shop:
+  # Which economy plugin handles in-game coin deductions when players
+  # purchase rank packages using coin-price (instead of bank transfer).
+  # Also used when rewarding coin packages from shop/coin.yml.
+  # Options: vault | playerpoints | coinsengine | excellenteconomy
+  # This is a SINGLE global setting — the same system is used everywhere.
+  coin-system: "coinsengine"
+
+# ----------------------------------------------------------------
+# CARD PAYMENT (THẺ CÀO) – thesieure.com
+# Integrate with thesieure.com API to accept phone/game scratch cards.
+# Register for partner_id and partner_key at:
+#   https://thesieure.com/merchant/list
+# ----------------------------------------------------------------
+card-payment:
+  enabled: true
+  # API endpoint (v2)
+  api-url: "https://thesieure.com/chargingws/v2"
+  # Callback path for thesieure.com responses (on the webhook server)
+  callback-path: "/topup/callback/card"
+  # Your API credentials from thesieure.com
+  partner-id: ""
+  partner-key: ""
+  # Telco types allowed (true = enabled, false = disabled)
+  # Player will select from enabled telcos when submitting a card.
+  telcos:
+    VIETTEL: true
+    VINAPHONE: true
+    MOBIFONE: true
+    VNMOBI: false
+    ZING: false
+    GARENA: false
+    GATE: false
+  # Accepted card denominations (VND). Must match real card values.
+  # Only denominations that appear here AND have a matching card package
+  # in shop/coin.yml → card.packages will be shown to players.
+  denominations:
+    - 10000
+    - 20000
+    - 50000
+    - 100000
+    - 200000
+    - 500000
+
+# ----------------------------------------------------------------
+# CURRENCY HOOKS
+# Enable the economies you have installed.
+# Multiple hooks can be active simultaneously.
+# ----------------------------------------------------------------
+hooks:
+  vault:
+    enabled: false
+    # Leave empty to use whichever economy Vault resolves first.
+    # Set to plugin name e.g. "EssentialsX" to force one economy.
+    economy: ""
+
+  playerpoints:
+    enabled: false
+
+  coinsengine:
+    enabled: true
+    # CoinsEngine currency identifier (case-sensitive)
+    currency: "coins"
+
+  excellenteconomy:
+    enabled: false
+    # Currency ID from ExcellentEconomy (for example: default, gold, token)
+    currency: "default"
+
+# ----------------------------------------------------------------
+# LUCKPERMS INTEGRATION
+# Rank packages use a LuckPerms Track to promote / demote players.
+# "Promote" = grant the target rank within the track (remove prior
+#  track group, assign new one). Expiry is managed by ZiTopup itself –
+#  LuckPerms nodes are stored WITHOUT expiry so LP never auto-removes them.
+# "Demote"  = on expiry, move the player one step DOWN the track.
+#  If they are already at the lowest ranked group the node is simply
+#  removed (they fall back to the default LP group automatically).
+# Per-package rank settings are in shop/packages.yml.
+# ----------------------------------------------------------------
+luckperms:
+  enabled: true
+  # Name of the LuckPerms track used for all rank promotion/demotion.
+  # The track must already exist in LuckPerms (lp track <name> create).
+  track: "rank"
+  # Default server context for group assignments ("" = global)
+  server: ""
+  world: ""
+  # Check and demote expired ranks automatically when a player logs in.
+  check-expired-on-login: true
+  # Warn the player on login if their rank expires within this many days.
+  expiry-warning-days: 7
+  # Run a full expiry scan for all known ranked players once per day.
+  daily-expiry-check: true
+  # Time of day (HH:mm, 24-hour, server timezone) to run the daily check.
+  daily-expiry-time: "23:59"
+  # The group name considered the "default" base rank (has no time limit).
+  # Players demoted past the lowest track group will keep this group via LP.
+  default-group: "default"
+
+# ----------------------------------------------------------------
+# BOSS BAR
+# Shown to all online players during active promotions.
+# ----------------------------------------------------------------
+bossbar:
+  enabled: true
+  # Ticks between bossbar text refresh (20 ticks = 1 second)
+  update-interval: 40
+  # SOLID | SEGMENTED_6 | SEGMENTED_10 | SEGMENTED_12 | SEGMENTED_20
+  style: SOLID
+  # PINK | BLUE | RED | GREEN | YELLOW | PURPLE | WHITE
+  color: YELLOW
+  # Progress (0.0 – 1.0) while promo is active
+  progress: 1.0
+server-milestone-bossbar: true
+
+# ----------------------------------------------------------------
+# AUTOMATIC DATA RESET SCHEDULE
+# Uses server timezone. Daily reset also triggers at midnight.
+# ----------------------------------------------------------------
+reset:
+  # HH:mm  24-hour format
+  daily-time: "00:00"
+  # MONDAY | TUESDAY | ... | SUNDAY
+  weekly-day: MONDAY
+  # 1 – 28 (day of month for monthly reset)
+  monthly-day: 1
+
+# ----------------------------------------------------------------
+# NUMBER & DATE FORMATTING
+# ----------------------------------------------------------------
+format:
+  # Currency symbol appended to prices
+  currency-symbol: "₫"
+  # Java DecimalFormat pattern
+  number-format: "#,###"
+  # Java SimpleDateFormat pattern
+  date-format: "dd/MM/yyyy HH:mm:ss"
+  # Định dạng thời gian còn lại cho fly time (placeholder %zitopup_fly_remaining%)
+  # Tokens: {d} = ngày, {h} = giờ, {m} = phút, {s} = giây
+  # Token nào có giá trị 0 sẽ tự động bị ẩn khỏi output
+  # Ví dụ: "{d}d {h}h {m}m {s}s" → "2h 30m 15s" (khi d=0)
+  fly-remaining-format: "{d}d {h}h {m}m {s}s"
+  # Định dạng thời gian còn lại cho rank expiry (placeholder %zitopup_lp_rank_expiry%)
+  rank-expiry-format: "{d}d {h}h {m}m {s}s"
+
+# ----------------------------------------------------------------
+# MISC
+# ----------------------------------------------------------------
+# Process queued offline topups when a player logs in
+process-on-login: true
+# Maximum historical transactions shown per player in /topup history
+history-limit: 10
+# Default number of entries shown in /topup top
+top-limit: 10
