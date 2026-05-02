@@ -1,156 +1,13 @@
 # ZiTopup
 
-[English](#english) | [Tiếng Việt](#tieng-viet)
+[Tiếng Việt](#tieng-viet) | [English](#english)
 
-Advanced top-up / recharge plugin for **Paper 1.21.1** — featuring real-money bank QR payments, scratch-card payments, in-game packages, milestones, promotions, leaderboards, and Discord integration.
+Plugin nạp tiền nâng cao cho **Paper 1.21.1** — hỗ trợ chuyển khoản ngân hàng (QR), nạp thẻ cào, gói in-game, mốc nạp, khuyến mãi, bảng xếp hạng và tích hợp Discord.
 
-- **Version**: 4.5.0
+- **Phiên bản / Version**: 4.5.0
 - **Java**: 21
 - **API**: Paper 1.21.1
 - **Repository**: https://github.com/ZiTopUp/ZiTopUp
-
----
-
-<a id="english"></a>
-
-## English
-
-### Overview
-ZiTopup is a complete monetization framework for Vietnamese-style Minecraft servers. Players can top up real money via bank transfer (auto-detected through Sepay / Casso webhooks) or scratch cards (via thesieure.com), then spend the credit on rank packages, fly time, in-game coins, or other shop items. The plugin tracks transactions, awards milestones, runs promotions, and exposes everything to PlaceholderAPI.
-
-### Key Features
-
-#### Payment Methods
-- **Bank QR payments** — Generates a dynamic VietQR with a unique transfer-content code per order. Webhook receivers for **Sepay** and **Casso** auto-confirm transfers in real time.
-- **Scratch-card payments** — Integrated with [thesieure.com](https://thesieure.com) v2 API for Viettel / Vinaphone / Mobifone / Vinamobi / Zing / Garena / Gate cards.
-- **QR maps** — Generates an actual map item with the payment QR rendered on it, so players can scan it inside the game.
-- **Pending-transaction boss bar** — A boss bar shows the player how long they have left to complete payment before the order expires.
-
-#### Reward Types
-- **Rank packages** — Promotes the player along a configured LuckPerms track for a fixed duration. ZiTopup manages expiry itself (LP nodes are stored without expiry so LuckPerms never auto-removes them). On expiry the player is demoted one step down the track.
-- **Fly time** — Grants temporary fly permission for X minutes/hours. Time accumulates if the player tops up again.
-- **In-game coins** — Adds balance via Vault, PlayerPoints, CoinsEngine, or ExcellentEconomy.
-- **Custom commands** — Each package can run any list of console commands as reward.
-
-#### Progression & Engagement
-- **Personal milestones** — Permanent rewards triggered when a player's all-time top-up crosses configured thresholds.
-- **Server milestones** — Server-wide monthly totals unlock global rewards for everyone online.
-- **Promotions** — Scheduled bonus events (e.g. +20% coins on weekends) with optional persistent boss bar.
-- **Leaderboards** — Daily / weekly / monthly / all-time top spenders.
-- **Auto-reset scheduler** — Configurable daily / weekly / monthly reset times.
-- **Đền bù (compensation)** — Admin command to manually grant package rewards to players whose payment didn't process.
-
-#### Storage
-- **H2** (embedded, default) — zero-config, file-based.
-- **MySQL / MariaDB** — production-ready, with HikariCP connection pooling.
-- **MongoDB** — for distributed setups.
-
-#### Integrations
-- **Vault** — generic economy bridge.
-- **LuckPerms** — rank track promotion / demotion.
-- **PlaceholderAPI** — 40+ `%zitopup_*%` placeholders for scoreboards, holograms, etc.
-- **PlayerPoints**, **CoinsEngine**, **ExcellentEconomy** — alternative economy backends.
-- **Discord webhook** — embed posted on every successful top-up, with optional role mention.
-- **HTTP webhook server** — built-in HTTP endpoint for payment-gateway callbacks and bot integration. Endpoints include `/topup/webhook`, `/topup/webhook/discord`, `/topup/callback/card`, `/topup/catalog`.
-
-### Commands
-
-#### Player command — `/ex` (alias: `/topup`)
-| Sub-command | Description |
-|---|---|
-| `/ex` | Open the main GUI menu |
-| `/ex menu` / `/ex xemgoi` | Open the main GUI menu |
-| `/ex info <id>` | Show package details |
-| `/ex rank <id>` | Buy a rank package |
-| `/ex fly <id>` | Buy fly time |
-| `/ex bank <amount>` | Generate a bank-transfer QR for the given VND amount |
-| `/ex card` | Submit a scratch card |
-| `/ex cancel` / `/ex huy` | Cancel current pending payment |
-| `/ex history` / `/ex lichsu` | Show personal transaction history |
-| `/ex top [daily\|weekly\|monthly\|alltime]` | Leaderboards |
-| `/ex milestone` / `/ex mocnap` | Show milestone progress |
-| `/ex help` | Show help |
-
-#### Admin command — `/aex`
-| Sub-command | Description |
-|---|---|
-| `/aex reload` | Reload all configuration files |
-| `/aex give <player> <package>` | Grant a package's rewards manually |
-| `/aex addcoins <player> <amount>` | Add coins via the configured economy |
-| `/aex pending` | List pending transactions |
-| `/aex process <txnId>` | Manually mark a pending transaction complete |
-| `/aex history <player>` | View a player's history |
-| `/aex transaction <txnId>` | Show a specific transaction |
-| `/aex top [daily\|weekly\|monthly]` | Server leaderboard |
-| `/aex resetdaily` / `resetweekly` / `resetmonthly` | Force a reset |
-| `/aex cleardata <player>` | Wipe a player's top-up data (requires confirm) |
-| `/aex promo list / enable <id> / disable <id>` | Manage promotions |
-| `/aex milestone check <player>` | Inspect milestone state |
-| `/aex createqr <player> <content>` | Issue a custom QR map item |
-| `/aex packages` | List all defined packages |
-| `/aex denbu <player> <package>` | Compensation grant |
-| `/aex check <player>` | View rank + fly time remaining |
-| `/aex removerank <player>` / `removefly <player>` | Remove rank or fly time |
-| `/aex addtime <player> <type> <seconds>` | Extend rank or fly duration |
-
-### Permissions
-| Node | Default | Description |
-|---|---|---|
-| `zitopup.use` | `true` | Use player commands |
-| `zitopup.admin` | `op` | Use admin commands |
-| `zitopup.notify` | `op` | Receive in-game broadcasts on top-up |
-| `zitopup.bypass` | `op` | Bypass package permission requirements |
-
-### Placeholders (PlaceholderAPI)
-A small selection — see [`TopupPlaceholders.java`](src/main/java/com/zitopup/placeholders/TopupPlaceholders.java) for the full list.
-
-```
-%zitopup_total%                       all-time top-up (VND)
-%zitopup_daily% / _weekly% / _monthly%   timeframe totals
-%zitopup_rank_total%                  leaderboard position
-%zitopup_top_total_<n>%               nth top spender's name
-%zitopup_top_total_amount_<n>%        nth top spender's amount
-%zitopup_fly_remaining%               formatted fly time left
-%zitopup_lp_rank% / _expiry / _expiry_date / _permanent / _expired
-%zitopup_milestone_progress%          "3/10"
-%zitopup_milestone_next_name%         next milestone name
-%zitopup_server_total%                server monthly total
-%zitopup_active_promo_name%           current promotion display name
-%zitopup_coin_balance% / _coin_system%
-```
-
-### Configuration files
-Generated under `plugins/ZiTopup/` on first run.
-
-| File | Purpose |
-|---|---|
-| `config.yml` | Main config: database, webhooks, Discord, hooks, LuckPerms, boss bar, reset schedule, formatting |
-| `messages.yml` | All player-facing message strings |
-| `milestones.yml` | Personal milestone thresholds and rewards |
-| `server-milestones.yml` | Server-wide monthly milestones |
-| `promos.yml` | Promotion schedules |
-| `shop/bank.yml` | Bank-transfer payment config (Sepay / Casso credentials, account info, content prefix) |
-| `shop/packages.yml` | Rank packages |
-| `shop/fly_sell.yml` | Fly-time packages |
-| `shop/coin.yml` | Coin and card-denomination packages |
-
-### Installation
-1. Place `ZiTopup-4.5.0.jar` into the server's `plugins/` folder.
-2. Start the server once to generate default configs.
-3. Edit `config.yml` (database, webhook, Discord, hooks).
-4. Edit `shop/bank.yml` (bank account, Sepay / Casso credentials).
-5. Run `/aex reload`.
-
-### Build from source
-```bash
-git clone https://github.com/ZiTopUp/ZiTopUp.git
-cd ZiTopUp
-mvn clean package
-```
-Artifact: `target/ZiTopup-4.5.0.jar` (shaded JAR with all required libraries relocated under `com.zitopup.libs.*`).
-
-### Soft-depend plugins
-- Vault, LuckPerms, PlaceholderAPI, PlayerPoints, CoinsEngine, ExcellentEconomy
 
 ---
 
@@ -293,6 +150,149 @@ mvn clean package
 Output: `target/ZiTopup-4.5.0.jar` (shaded JAR với các thư viện được relocate sang `com.zitopup.libs.*`).
 
 ### Plugin soft-depend
+- Vault, LuckPerms, PlaceholderAPI, PlayerPoints, CoinsEngine, ExcellentEconomy
+
+---
+
+<a id="english"></a>
+
+## English
+
+### Overview
+ZiTopup is a complete monetization framework for Vietnamese-style Minecraft servers. Players can top up real money via bank transfer (auto-detected through Sepay / Casso webhooks) or scratch cards (via thesieure.com), then spend the credit on rank packages, fly time, in-game coins, or other shop items. The plugin tracks transactions, awards milestones, runs promotions, and exposes everything to PlaceholderAPI.
+
+### Key Features
+
+#### Payment Methods
+- **Bank QR payments** — Generates a dynamic VietQR with a unique transfer-content code per order. Webhook receivers for **Sepay** and **Casso** auto-confirm transfers in real time.
+- **Scratch-card payments** — Integrated with [thesieure.com](https://thesieure.com) v2 API for Viettel / Vinaphone / Mobifone / Vinamobi / Zing / Garena / Gate cards.
+- **QR maps** — Generates an actual map item with the payment QR rendered on it, so players can scan it inside the game.
+- **Pending-transaction boss bar** — A boss bar shows the player how long they have left to complete payment before the order expires.
+
+#### Reward Types
+- **Rank packages** — Promotes the player along a configured LuckPerms track for a fixed duration. ZiTopup manages expiry itself (LP nodes are stored without expiry so LuckPerms never auto-removes them). On expiry the player is demoted one step down the track.
+- **Fly time** — Grants temporary fly permission for X minutes/hours. Time accumulates if the player tops up again.
+- **In-game coins** — Adds balance via Vault, PlayerPoints, CoinsEngine, or ExcellentEconomy.
+- **Custom commands** — Each package can run any list of console commands as reward.
+
+#### Progression & Engagement
+- **Personal milestones** — Permanent rewards triggered when a player's all-time top-up crosses configured thresholds.
+- **Server milestones** — Server-wide monthly totals unlock global rewards for everyone online.
+- **Promotions** — Scheduled bonus events (e.g. +20% coins on weekends) with optional persistent boss bar.
+- **Leaderboards** — Daily / weekly / monthly / all-time top spenders.
+- **Auto-reset scheduler** — Configurable daily / weekly / monthly reset times.
+- **Đền bù (compensation)** — Admin command to manually grant package rewards to players whose payment didn't process.
+
+#### Storage
+- **H2** (embedded, default) — zero-config, file-based.
+- **MySQL / MariaDB** — production-ready, with HikariCP connection pooling.
+- **MongoDB** — for distributed setups.
+
+#### Integrations
+- **Vault** — generic economy bridge.
+- **LuckPerms** — rank track promotion / demotion.
+- **PlaceholderAPI** — 40+ `%zitopup_*%` placeholders for scoreboards, holograms, etc.
+- **PlayerPoints**, **CoinsEngine**, **ExcellentEconomy** — alternative economy backends.
+- **Discord webhook** — embed posted on every successful top-up, with optional role mention.
+- **HTTP webhook server** — built-in HTTP endpoint for payment-gateway callbacks and bot integration. Endpoints include `/topup/webhook`, `/topup/webhook/discord`, `/topup/callback/card`, `/topup/catalog`.
+
+### Commands
+
+#### Player command — `/ex` (alias: `/topup`)
+| Sub-command | Description |
+|---|---|
+| `/ex` | Open the main GUI menu |
+| `/ex menu` / `/ex xemgoi` | Open the main GUI menu |
+| `/ex info <id>` | Show package details |
+| `/ex rank <id>` | Buy a rank package |
+| `/ex fly <id>` | Buy fly time |
+| `/ex bank <amount>` | Generate a bank-transfer QR for the given VND amount |
+| `/ex card` | Submit a scratch card |
+| `/ex cancel` / `/ex huy` | Cancel current pending payment |
+| `/ex history` / `/ex lichsu` | Show personal transaction history |
+| `/ex top [daily\|weekly\|monthly\|alltime]` | Leaderboards |
+| `/ex milestone` / `/ex mocnap` | Show milestone progress |
+| `/ex help` | Show help |
+
+#### Admin command — `/aex`
+| Sub-command | Description |
+|---|---|
+| `/aex reload` | Reload all configuration files |
+| `/aex give <player> <package>` | Grant a package's rewards manually |
+| `/aex addcoins <player> <amount>` | Add coins via the configured economy |
+| `/aex pending` | List pending transactions |
+| `/aex process <txnId>` | Manually mark a pending transaction complete |
+| `/aex history <player>` | View a player's history |
+| `/aex transaction <txnId>` | Show a specific transaction |
+| `/aex top [daily\|weekly\|monthly]` | Server leaderboard |
+| `/aex resetdaily` / `resetweekly` / `resetmonthly` | Force a reset |
+| `/aex cleardata <player>` | Wipe a player's top-up data (requires confirm) |
+| `/aex promo list / enable <id> / disable <id>` | Manage promotions |
+| `/aex milestone check <player>` | Inspect milestone state |
+| `/aex createqr <player> <content>` | Issue a custom QR map item |
+| `/aex packages` | List all defined packages |
+| `/aex denbu <player> <package>` | Compensation grant |
+| `/aex check <player>` | View rank + fly time remaining |
+| `/aex removerank <player>` / `removefly <player>` | Remove rank or fly time |
+| `/aex addtime <player> <type> <seconds>` | Extend rank or fly duration |
+
+### Permissions
+| Node | Default | Description |
+|---|---|---|
+| `zitopup.use` | `true` | Use player commands |
+| `zitopup.admin` | `op` | Use admin commands |
+| `zitopup.notify` | `op` | Receive in-game broadcasts on top-up |
+| `zitopup.bypass` | `op` | Bypass package permission requirements |
+
+### Placeholders (PlaceholderAPI)
+A small selection — see [`TopupPlaceholders.java`](src/main/java/com/zitopup/placeholders/TopupPlaceholders.java) for the full list.
+
+```
+%zitopup_total%                       all-time top-up (VND)
+%zitopup_daily% / _weekly% / _monthly%   timeframe totals
+%zitopup_rank_total%                  leaderboard position
+%zitopup_top_total_<n>%               nth top spender's name
+%zitopup_top_total_amount_<n>%        nth top spender's amount
+%zitopup_fly_remaining%               formatted fly time left
+%zitopup_lp_rank% / _expiry / _expiry_date / _permanent / _expired
+%zitopup_milestone_progress%          "3/10"
+%zitopup_milestone_next_name%         next milestone name
+%zitopup_server_total%                server monthly total
+%zitopup_active_promo_name%           current promotion display name
+%zitopup_coin_balance% / _coin_system%
+```
+
+### Configuration files
+Generated under `plugins/ZiTopup/` on first run.
+
+| File | Purpose |
+|---|---|
+| `config.yml` | Main config: database, webhooks, Discord, hooks, LuckPerms, boss bar, reset schedule, formatting |
+| `messages.yml` | All player-facing message strings |
+| `milestones.yml` | Personal milestone thresholds and rewards |
+| `server-milestones.yml` | Server-wide monthly milestones |
+| `promos.yml` | Promotion schedules |
+| `shop/bank.yml` | Bank-transfer payment config (Sepay / Casso credentials, account info, content prefix) |
+| `shop/packages.yml` | Rank packages |
+| `shop/fly_sell.yml` | Fly-time packages |
+| `shop/coin.yml` | Coin and card-denomination packages |
+
+### Installation
+1. Place `ZiTopup-4.5.0.jar` into the server's `plugins/` folder.
+2. Start the server once to generate default configs.
+3. Edit `config.yml` (database, webhook, Discord, hooks).
+4. Edit `shop/bank.yml` (bank account, Sepay / Casso credentials).
+5. Run `/aex reload`.
+
+### Build from source
+```bash
+git clone https://github.com/ZiTopUp/ZiTopUp.git
+cd ZiTopUp
+mvn clean package
+```
+Artifact: `target/ZiTopup-4.5.0.jar` (shaded JAR with all required libraries relocated under `com.zitopup.libs.*`).
+
+### Soft-depend plugins
 - Vault, LuckPerms, PlaceholderAPI, PlayerPoints, CoinsEngine, ExcellentEconomy
 
 ---
